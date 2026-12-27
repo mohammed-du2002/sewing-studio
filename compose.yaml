@@ -1,0 +1,31 @@
+# Local development stack for Sewing Studio.
+# The API image serves GET /health only. It does not connect to PostgreSQL.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sewing}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sewing}
+      POSTGRES_DB: ${POSTGRES_DB:-sewing_studio}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sewing} -d ${POSTGRES_DB:-sewing_studio}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
