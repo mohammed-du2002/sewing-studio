@@ -20,7 +20,7 @@
 - FastAPI process limited to `GET /health`
 - Ruff, mypy, pytest, and GitHub Actions CI
 - ADR 0001 and 0002 recorded as already accepted by the plan
-- ADR 0003 and 0004 recorded as proposals
+- ADR 0003 and 0004 were drafted as proposals, then accepted on 27 December 2026. ADR 0004 does not select an identity provider.
 
 ## Explicitly not done
 

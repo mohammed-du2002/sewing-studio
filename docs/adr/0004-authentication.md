@@ -1,9 +1,10 @@
 # ADR 0004 — Authentication and session model
 
-- Status: Proposed
+- Status: Accepted
 - Date: 27 December 2026
+- Accepted: 27 December 2026
 
-No provider is selected. The FSD leaves the identity provider and account-recovery policy open. Human approval is required before any auth implementation.
+The requirements below are accepted. No identity provider is selected. Choosing option 1, 2, or 3 requires a follow-up ADR before any login, password, or token code is written.
 
 ## Requirements already fixed by the FSD
 
@@ -18,4 +19,4 @@ No provider is selected. The FSD leaves the identity provider and account-recove
 2. Signed access and refresh tokens stored and rotated by this API.
 3. An external identity provider, with this API validating the issued token and mapping it to a local user.
 
-SS-000 does not implement any option. SS-001 must not add login, password hashing, or token code until this ADR is accepted.
+SS-000 does not implement any option. Later tasks must not add login, password hashing, or token code until a follow-up ADR selects one option.
