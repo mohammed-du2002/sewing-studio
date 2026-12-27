@@ -4,7 +4,9 @@
 - Date: 27 December 2026
 - Accepted: 27 December 2026
 
-The requirements below are accepted. No identity provider is selected. Choosing option 1, 2, or 3 requires a follow-up ADR before any login, password, or token code is written.
+## Decision
+
+Option 2 is accepted. This API signs and issues access tokens and refresh tokens. It stores the refresh tokens and rotates them. An external identity provider is not used. Browser session cookies are not the session model.
 
 ## Requirements already fixed by the FSD
 
@@ -13,10 +15,15 @@ The requirements below are accepted. No identity provider is selected. Choosing 
 - No plaintext password storage.
 - Body measurements stay private to the owner and explicitly authorized collaborators.
 
-## Options still open
+## Accepted behavior
 
-1. Server-side session with an HTTP-only cookie.
-2. Signed access and refresh tokens stored and rotated by this API.
-3. An external identity provider, with this API validating the issued token and mapping it to a local user.
+- This API handles registration and sign-in.
+- A successful sign-in returns one signed access token and one refresh token.
+- Protected routes validate the access token, then enforce role and ownership on the server.
+- The refresh token is stored by this API. Using it returns a new access token and a new refresh token. The previous refresh token stops working.
+- Sign-out revokes the stored refresh token.
+- Rejected options are a server-side browser session cookie and an external identity provider.
 
-SS-000 does not implement any option. Later tasks must not add login, password hashing, or token code until a follow-up ADR selects one option.
+## Still fixed in the identity module design
+
+Access-token lifetime, refresh-token lifetime, signing algorithm, and the stored form of the refresh token are chosen in the identity module design before that code is written. This ADR does not add login or token code to the SS-000 baseline.
